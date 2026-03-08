@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FitForge Mini Shop</title>
+<style>
+body{font-family:Arial;background:#0d0d0d;color:white;margin:0;padding:0;}
+header{background:#111;padding:15px;display:flex;justify-content:space-between;align-items:center;}
+.logo h1{color:#00aaff;margin:0;}
+.search input{padding:8px;border:none;border-radius:5px;}
+button{background:#0077cc;color:white;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;}
+button:hover{background:#005fa3;}
+.right-menu{display:flex;gap:10px;align-items:center;}
+#cart{color:#00aaff;font-weight:bold;}
+.formbox{background:#1a1a1a;padding:25px;width:300px;margin:50px auto;border-radius:10px;text-align:center;}
+.product{background:#1a1a1a;border:1px solid #00aaff;padding:15px;margin:15px;width:200px;border-radius:10px;display:inline-block;vertical-align:top;text-align:center;}
+.product img{width:150px;height:150px;}
+.product button{margin:5px;padding:5px 10px;}
+#productList{display:flex;flex-wrap:wrap;justify-content:center;}
+.cart-item{border-bottom:1px solid #00aaff;margin-bottom:10px;padding-bottom:10px;}
+.cart-item img{width:80px;height:80px;vertical-align:middle;}
+input[type=number]{width:50px;}
+.popup{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:none;justify-content:center;align-items:center;z-index:1000;}
+.popup-content{background:#1a1a1a;padding:20px;border-radius:10px;width:350px;text-align:center;}
+.payment-option{background:#0077cc;margin:5px;padding:10px;border-radius:5px;cursor:pointer;display:inline-block;}
+.payment-option:hover{background:#005fa3;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="formbox">
+<h2>FitForge Login</h2>
+<input type="email" id="loginEmail" placeholder="Email"><br><br>
+<input type="password" id="loginPass" placeholder="Password"><br><br>
+<button onclick="login()">Login</button><br><br>
+<button onclick="showSignup()">Create Account</button>
+</div>
+
+<!-- SIGN UP -->
+<div id="signupScreen" class="formbox" style="display:none">
+<h2>Create Account</h2>
+<input type="text" id="name" placeholder="Full Name"><br><br>
+<input type="email" id="email" placeholder="Email"><br><br>
+<input type="password" id="password" placeholder="Password"><br><br>
+<button onclick="createAccount()">Create Account</button><br><br>
+<button onclick="showLogin()">Back to Login</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+<header>
+<div class="logo"><h1>FitForge</h1></div>
+<div class="search">
+<input type="text" id="searchInput" placeholder="Search products">
+<button onclick="searchProduct()">Search</button>
+</div>
+<div class="right-menu">
+<span>Cart: <span id="cart">0</span></span>
+<button onclick="viewCart()">View Cart</button>
+<button onclick="logout()">Logout</button>
+</div>
+</header>
+
+<h2>Products</h2>
+<div id="productList">
+<!-- Products -->
+<div class="product">
+<img src="https://i.imgur.com/7QZ6Y8A.png">
+<h3>Treadmill</h3>
+<p>₱15000</p>
+<button onclick="addCart('Treadmill')">Add to Cart</button>
+<button onclick="buyNow('Treadmill')">Buy Now</button>
+</div>
+<div class="product">
+<img src="https://i.imgur.com/FQ6bK1B.png">
+<h3>Stationary Bike</h3>
+<p>₱9000</p>
+<button onclick="addCart('Stationary Bike')">Add to Cart</button>
+<button onclick="buyNow('Stationary Bike')">Buy Now</button>
+</div>
+<div class="product">
+<img src="https://i.imgur.com/az9s8Oq.png">
+<h3>Elliptical Trainer</h3>
+<p>₱18000</p>
+<button onclick="addCart('Elliptical Trainer')">Add to Cart</button>
+<button onclick="buyNow('Elliptical Trainer')">Buy Now</button>
+</div>
+<div class="product">
+<img src="https://i.imgur.com/Vf4sH6P.png">
+<h3>Rowing Machine</h3>
+<p>₱12000</p>
+<button onclick="addCart('Rowing Machine')">Add to Cart</button>
+<button onclick="buyNow('Rowing Machine')">Buy Now</button>
+</div>
+<div class="product">
+<img src="https://i.imgur.com/Hd9gGZx.png">
+<h3>Dumbbells</h3>
+<p>₱1200</p>
+<button onclick="addCart('Dumbbells')">Add to Cart</button>
+<button onclick="buyNow('Dumbbells')">Buy Now</button>
+</div>
+<div class="product">
+<img src="https://i.imgur.com/Vm3Fq3V.png">
+<h3>Barbell</h3>
+<p>₱2500</p>
+<button onclick="addCart('Barbell')">Add to Cart</button>
+<button onclick="buyNow('Barbell')">Buy Now</button>
+</div>
+<div class="product">
+<img src="https://i.imgur.com/5mZ8K6T.png">
+<h3>Kettlebells</h3>
+<p>₱2000</p>
+<button onclick="addCart('Kettlebells')">Add to Cart</button>
+<button onclick="buyNow('Kettlebells')">Buy Now</button>
+</div>
+<div class="product">
+<img src="https://i.imgur.com/lO4YcHh.png">
+<h3>Bench Press Bench</h3>
+<p>₱7000</p>
+<button onclick="addCart('Bench Press Bench')">Add to Cart</button>
+<button onclick="buyNow('Bench Press Bench')">Buy Now</button>
+</div>
+</div>
+
+<hr>
+<h2>BMI Calculator</h2>
+<input type="number" id="weight" placeholder="Weight (kg)">
+<input type="number" id="height" placeholder="Height (m)">
+<button onclick="calcBMI()">Calculate</button>
+<p id="result"></p>
+</div>
+
+<!-- CART POPUP -->
+<div id="cartPopup" class="popup">
+<div class="popup-content">
+<h2>Your Cart</h2>
+<div id="cartItems"></div>
+<p id="cartTotal"></p>
+<button onclick="checkout()">Checkout</button>
+<button onclick="closeCart()">Close</button>
+</div>
+</div>
+
+<!-- CHECKOUT POPUP -->
+<div id="checkoutPopup" class="popup">
+<div class="popup-content">
+<h2>Checkout</h2>
+<input type="text" id="address" placeholder="Enter your address"><br><br>
+<h3>Payment Method</h3>
+<div class="payment-option" onclick="selectPayment('COD')">Cash on Delivery</div>
+<div class="payment-option" onclick="selectPayment('GCash')">GCash</div>
+<p id="selectedPayment"></p>
+<br>
+<button onclick="placeOrder()">Place Order</button>
+<button onclick="closeCheckout()">Cancel</button>
+</div>
+</div>
+
+<script>
+let cart=[];
+let paymentMethod="";
+
+// ===== USER =====
+function showSignup(){document.getElementById("loginScreen").style.display="none";document.getElementById("signupScreen").style.display="block";}
+function showLogin(){document.getElementById("signupScreen").style.display="none";document.getElementById("loginScreen").style.display="block";}
+function createAccount(){
+  let name=document.getElementById("name").value;
+  let email=document.getElementById("email").value;
+  let pass=document.getElementById("password").value;
+  if(!name||!email||!pass){alert("Fill all fields");return;}
+  localStorage.setItem("user", JSON.stringify({name,email,pass}));
+  alert("Account created! You can login now.");
+  showLogin();
+}
+function login(){
+  let email=document.getElementById("loginEmail").value;
+  let pass=document.getElementById("loginPass").value;
+  let savedUser=JSON.parse(localStorage.getItem("user"));
+  if(savedUser && email===savedUser.email && pass===savedUser.pass){
+    document.getElementById("loginScreen").style.display="none";
+    document.getElementById("app").style.display="block";
+    updateCartDisplay();
+  }else{alert("Wrong email or password");}
+}
+function logout(){document.getElementById("app").style.display="none";document.getElementById("loginScreen").style.display="block";}
+
+// ===== CART =====
+function addCart(productName){
+  let products=document.getElementsByClassName("product");
+  for(let i=0;i<products.length;i++){
+    let name=products[i].getElementsByTagName("h3")[0].innerText;
+    if(name===productName){
+      let price=parseFloat(products[i].getElementsByTagName("p")[0].innerText.replace("₱",""));
+      let imgSrc=products[i].getElementsByTagName("img")[0].src;
+      cart.push({name,price,imgSrc,quantity:1});
+      break;
+    }
+  }
+  updateCartDisplay();
+  alert(productName+" added to cart");
+}
+
+function buyNow(productName){
+  let products=document.getElementsByClassName("product");
+  for(let i=0;i<products.length;i++){
+    let name=products[i].getElementsByTagName("h3")[0].innerText;
+    if(name===productName){
+      let price=parseFloat(products[i].getElementsByTagName("p")[0].innerText.replace("₱",""));
+      let imgSrc=products[i].getElementsByTagName("img")[0].src;
+      cart=[{name,price,imgSrc,quantity:1}]; // override cart
+      updateCartDisplay();
+      viewCart();
+      checkout();
+      break;
+    }
+  }
+}
+
+// ===== DISPLAY CART =====
+function updateCartDisplay(){document.getElementById("cart").innerText=cart.length;}
+function viewCart(){
+  document.getElementById("cartPopup").style.display="flex";
+  let div=document.getElementById("cartItems");
+  div.innerHTML="";
+  let total=0;
+  for(let i=0;i<cart.length;i++){
+    let item=cart[i];
+    total+=item.price*item.quantity;
+    div.innerHTML+=`<div class="cart-item">
+      <img src="${item.imgSrc}">
+      <span>${item.name} - ₱${item.price} x <input type="number" value="${item.quantity}" min="1" onchange="updateQuantity(${i},this.value)"></span>
+      <button onclick="removeItem(${i})">Remove</button>
+    </div>`;
+  }
+  document.getElementById("cartTotal").innerText="Total: ₱"+total;
+}
+function closeCart(){document.getElementById("cartPopup").style.display="none";}
+function removeItem(index){cart.splice(index,1);viewCart();updateCartDisplay();}
+function updateQuantity(index,value){cart[index].quantity=parseInt(value);viewCart();updateCartDisplay();}
+
+// ===== CHECKOUT =====
+function checkout(){closeCart();document.getElementById("checkoutPopup").style.display="flex";}
+function closeCheckout(){document.getElementById("checkoutPopup").style.display="none";}
+function selectPayment(method){paymentMethod=method;document.getElementById("selectedPayment").innerText="Selected: "+method;}
+function placeOrder(){
+  let address=document.getElementById("address").value;
+  if(!address){alert("Enter address");return;}
+  if(!paymentMethod){alert("Select payment method");return;}
+  alert("Order placed!\nAddress: "+address+"\nPayment: "+paymentMethod);
+  cart=[];updateCartDisplay();closeCheckout();
+}
+
+// ===== BMI =====
+function calcBMI(){
+  let w=parseFloat(document.getElementById("weight").value);
+  let h=parseFloat(document.getElementById("height").value);
+  if(!w||!h){document.getElementById("result").innerText="Enter weight and height";return;}
+  document.getElementById("result").innerText="Your BMI: "+(w/(h*h)).toFixed(2);
+}
+
+// ===== SEARCH =====
+function searchProduct(){
+  let input=document.getElementById("searchInput").value.toLowerCase();
+  let products=document.getElementsByClassName("product");
+  for(let i=0;i<products.length;i++){
+    let name=products[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+    products[i].style.display=name.includes(input)?"inline-block":"none";
+  }
+}
+</script>
+</body>
+</html>
